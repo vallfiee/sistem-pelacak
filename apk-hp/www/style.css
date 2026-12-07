@@ -1,0 +1,36 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0b1220; color: #f8fafc; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.shell { max-width: 600px; margin: auto; padding: 22px 16px 42px; }
+.top { padding: 12px 4px 20px; }
+.badge { color: #67e8f9; font-size: 11px; font-weight: 800; letter-spacing: .2em; }
+h1 { margin: 8px 0; font-size: 28px; }
+h2 { margin: 0 0 8px; font-size: 18px; }
+p { line-height: 1.5; }
+.top p, .muted, .disclaimer { color: #94a3b8; font-size: 14px; }
+.card { margin: 14px 0; padding: 18px; border: 1px solid #263449; border-radius: 16px; background: #111c2c; }
+label { display: block; margin: 14px 0; font-size: 14px; }
+input { display: block; width: 100%; margin-top: 6px; border: 1px solid #334155; border-radius: 10px; padding: 12px; background: #0b1220; color: white; }
+input[type=file] { padding: 8px; }
+.consent { display: flex; align-items: flex-start; gap: 9px; color: #cbd5e1; font-size: 13px; }
+.consent input { width: 18px; height: 18px; margin: 0; flex: 0 0 18px; }
+.actions, .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.actions > button { flex: 1; }
+button { min-height: 44px; border: 0; border-radius: 10px; padding: 10px 14px; color: white; font-weight: 700; }
+.primary { background: #0891b2; }
+.secondary { background: #334155; }
+.small { min-height: 36px; padding: 7px 10px; }
+.actions + button { width: 100%; margin-top: 10px; }
+.lost { position: fixed; z-index: 20; inset: 0; display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 28px; border-radius: 0; text-align: center; background: #881337; }
+.lost strong { font-size: 30px; }
+.lost p { margin: 12px 0 24px; font-size: 18px; }
+.lost button { min-height: 54px; }
+.lost button + button { margin-top: 10px; }
+dialog { width: min(92vw, 430px); border: 1px solid #334155; border-radius: 16px; padding: 22px; background: #111c2c; color: #f8fafc; }
+dialog::backdrop { background: #020617cc; }
+.stat { margin: 8px 0; font-size: 14px; }
+.disclaimer { margin: 15px 0 0; font-size: 12px; }
+.lost { margin: 14px 0; padding: 18px; border-radius: 14px; background: #9f1239; }
+.lost p { margin: 6px 0 12px; }
+.error { color: #fda4af; font-size: 14px; }
+.hidden { display: none !important; }

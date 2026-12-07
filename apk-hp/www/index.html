@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101827">
+  <title>Radar Perangkat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="badge">RADAR PERANGKAT</div>
+      <h1>Perangkat Terdaftar</h1>
+      <p>Dengan mengaktifkan perlindungan, Anda menyetujui berbagi lokasi dan status baterai dengan admin perangkat ini. Notifikasi permanen akan ditampilkan selama lokasi latar belakang aktif.</p>
+    </header>
+
+    <section id="auth-view" class="card">
+      <h2>Masuk atau buat akun perangkat</h2>
+      <p class="muted">Gunakan akun Supabase khusus untuk perangkat ini. Jangan gunakan kata sandi admin.</p>
+      <form id="auth-form">
+        <label>Email<input id="email" type="email" autocomplete="username" required></label>
+        <label>Kata sandi<input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
+        <div class="actions">
+          <button type="submit" class="primary">Masuk</button>
+          <button type="button" id="signup" class="secondary">Buat akun</button>
+        </div>
+      </form>
+    </section>
+    <section id="consent-view" class="card hidden">
+      <h2>Persetujuan Perlindungan Perangkat</h2>
+      <p class="muted">Lokasi dan status baterai akan dibagikan kepada admin perangkat saat layanan aktif. Di Android, pelacakan latar belakang menggunakan foreground service dengan notifikasi permanen “Perlindungan Perangkat Aktif”. Admin dapat mengaktifkan Mode Hilang yang menampilkan peringatan layar dan bunyi sirene yang dapat dihentikan. Foto hanya dikirim setelah Anda menekan tombol laporan dan memilih/mengambil foto secara sadar.</p>
+      <label class="consent"><input id="consent-accept" type="checkbox"> Saya pemilik/pengguna yang berwenang dan menyetujui pemrosesan tersebut.</label>
+      <div class="actions"><button id="consent-enable" class="primary" type="button">Setujui dan aktifkan</button><button id="consent-cancel" class="secondary" type="button">Keluar</button></div>
+    </section>
+    <section id="device-view" class="hidden">
+      <div id="lost-banner" class="lost hidden" role="alert">
+        <strong>Perangkat Ini Hilang</strong>
+        <p>Hubungi Pemilik</p>
+        <p class="lost-notice">Mode hilang aktif. Jika Anda pemilik, buka Pengaturan dengan PIN untuk mengelola perangkat.</p>
+        <button id="lost-report" class="secondary" type="button">Laporkan Lokasi &amp; Foto ke Pemilik</button>
+        <button id="lost-settings" class="secondary" type="button">Pemilik: buka pengaturan dengan PIN</button>
+        <button id="silence-alert" class="secondary" type="button">Hentikan bunyi peringatan</button>
+        <button id="acknowledge" class="secondary" type="button">Saya melihat peringatan</button>
+      </div>
+      <div class="card">
+        <div class="row">
+          <div><h2 id="device-name">Perangkat</h2><p id="tracking-status" class="muted">Menyiapkan lokasi…</p></div>
+          <div class="actions"><button id="settings-open" class="secondary small">Pengaturan</button><button id="resume-protection" class="primary small hidden">Aktifkan perlindungan</button></div>
+        </div>
+        <p id="service-status" class="stat">Perlindungan belum dimulai</p>
+        <button id="permission-settings" class="secondary small hidden" type="button">Buka izin aplikasi Android</button>
+        <p id="battery" class="stat">Baterai: tidak tersedia</p>
+        <p id="last-location" class="stat">Lokasi: menunggu izin</p>
+        <p class="disclaimer">Layanan lokasi foreground menampilkan notifikasi terus-menerus. Android tetap dapat membatasi layanan atau jaringan. Anda dapat menghentikan perlindungan lewat Pengaturan atau pengaturan sistem Android.</p>
+      </div>
+      <div class="card">
+        <h2>Kirim laporan (opsional)</h2>
+        <p class="muted">Pilih foto secara manual. Kamera hanya terbuka setelah tombol laporan ditekan, dengan kontrol kamera Android yang terlihat.</p>
+        <p id="report-notice" class="muted hidden">Kamera aktif untuk keamanan perangkat hilang atas permintaan Anda. Periksa foto sebelum mengirim.</p>
+        <form id="report-form">
+          <label>Pesan<input id="report-message" maxlength="500" placeholder="Contoh: perangkat ditemukan"></label>
+          <label>Foto dari perangkat<input id="report-file" type="file" accept="image/jpeg,image/png,image/webp" capture="user"></label>
+          <div class="actions"><button id="report-submit" class="primary" type="submit">Kirim laporan</button><button id="report-cancel" class="secondary hidden" type="button">Batal</button></div>
+        </form>
+      </div>
+      <section id="settings-view" class="card hidden">
+        <h2>Pengaturan perlindungan</h2>
+        <p class="muted">PIN pemilik diperlukan untuk mengubah nama perangkat, mematikan layanan, atau keluar. Android tetap mengizinkan pemilik menghentikan atau menghapus aplikasi dari pengaturan sistem.</p>
+        <label>Nama perangkat<input id="settings-name" maxlength="80"></label>
+        <p class="stat">ID perangkat: <code id="settings-device-id"></code></p>
+        <div class="actions">
+          <button id="rename-device" class="secondary" type="button">Simpan nama</button>
+          <button id="stop-protection" class="secondary" type="button">Matikan perlindungan</button>
+        </div>
+        <button id="signout" class="secondary" type="button">Keluar dari akun perangkat</button>
+        <button id="settings-close" class="primary" type="button">Tutup pengaturan</button>
+      </section>
+    </section>
+    <p id="app-error" class="error" role="alert"></p>
+  </main>
+  <dialog id="pin-dialog">
+    <form id="pin-form">
+      <h2 id="pin-title">PIN Pemilik</h2>
+      <p id="pin-help" class="muted"></p>
+      <label>PIN<input id="pin-entry" type="password" inputmode="numeric" pattern="[0-9]{6,10}" minlength="6" maxlength="10" autocomplete="off" required></label>
+      <label id="pin-confirm-wrap" class="hidden">Ulangi PIN<input id="pin-confirm" type="password" inputmode="numeric" pattern="[0-9]{6,10}" minlength="6" maxlength="10" autocomplete="off"></label>
+      <p id="pin-error" class="error" role="alert"></p>
+      <div class="actions"><button id="pin-submit" class="primary" type="submit">Lanjutkan</button><button id="pin-cancel" class="secondary" type="button">Batal</button></div>
+    </form>
+  </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.bundle.js"></script>
+</body>
+</html>

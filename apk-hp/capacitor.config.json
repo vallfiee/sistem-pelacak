@@ -1,0 +1,8 @@
+{
+  "appId": "id.radarperangkat.app",
+  "appName": "Radar Perangkat",
+  "webDir": "www",
+  "android": {
+    "useLegacyBridge": true
+  }
+}

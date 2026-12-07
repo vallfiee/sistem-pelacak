@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Radar &amp; Jebakan Perangkat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <main id="login-screen" class="grid min-h-screen place-items-center p-5">
+    <form id="login-form" class="panel w-full max-w-md space-y-5 p-7">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[.2em] text-cyan-300">Radar perangkat</p>
+        <h1 class="mt-2 text-3xl font-bold">Masuk Admin</h1>
+        <p class="mt-2 text-sm text-slate-400">Gunakan akun admin Supabase yang sudah diberi peran.</p>
+      </div>
+      <label class="block text-sm">Email
+        <input id="email" type="email" autocomplete="username" required class="field mt-1" placeholder="admin@email.com">
+      </label>
+      <label class="block text-sm">Kata sandi
+        <input id="password" type="password" autocomplete="current-password" required class="field mt-1">
+      </label>
+      <button class="button-primary w-full" type="submit">Masuk ke dasbor</button>
+      <p id="login-error" class="text-sm text-rose-300" role="alert"></p>
+    </form>
+  </main>
+
+  <main id="dashboard" class="hidden min-h-screen">
+    <header class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-5 py-4 lg:px-8">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[.2em] text-cyan-300">Radar perangkat</p>
+        <h1 class="text-xl font-bold">Dasbor Admin</h1>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="connection-state" class="text-xs text-slate-400">Menghubungkan…</span>
+        <button id="logout" class="button-muted">Keluar</button>
+      </div>
+    </header>
+    <div class="grid gap-5 p-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:p-6">
+      <section class="space-y-4">
+        <div class="panel flex flex-wrap items-center justify-between gap-3 p-4">
+          <div>
+            <h2 class="font-semibold">Peta perangkat</h2>
+            <p class="text-sm text-slate-400">Lokasi dibagikan oleh pemilik setelah menyetujui izin dan mengaktifkan perlindungan.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="set-fence" class="button-muted">Buat zona aman</button>
+            <button id="cancel-fence" class="button-muted hidden">Batal pilih titik</button>
+          </div>
+        </div>
+        <div id="map" class="map panel"></div>
+        <p id="map-hint" class="text-sm text-amber-200" role="status"></p>
+        <div id="device-list" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
+      </section>
+
+      <aside class="space-y-5">
+        <section class="panel p-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-semibold">Laporan sukarela</h2>
+            <span id="report-count" class="rounded-full bg-slate-800 px-2 py-1 text-xs">0</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-400">Foto hanya tampil setelah pengguna HP memilih dan mengirimkannya sendiri.</p>
+          <div id="reports" class="mt-4 space-y-3"></div>
+        </section>
+        <section class="panel p-4">
+          <h2 class="font-semibold">Zona aman</h2>
+          <p class="mt-1 text-xs text-slate-400">Klik peta untuk memilih titik pusat; radius awal 250 m.</p>
+          <div id="fence-list" class="mt-3 space-y-2"></div>
+        </section>
+        <p class="px-1 text-xs leading-5 text-slate-500">Mode Hilang mengirim peringatan yang terlihat dan sirene standar aplikasi. Tidak ada pemaksaan volume atau pengambilan kamera otomatis.</p>
+      </aside>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
